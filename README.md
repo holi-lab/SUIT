@@ -1,0 +1,145 @@
+![SUIT](image/suit-banner.png)
+
+# SUIT: Knowledge Editing with Subspace-Aware Key-Value Mappings
+
+Official implementation of **SUIT** (**SU**bspace knowledge ed**IT**), accepted at **ICLR 2026**.
+
+- Paper: [arXiv:2509.24502](https://arxiv.org/abs/2509.24502)
+- ICLR 2026 page: [virtual.iclr.cc/poster/10007192](https://iclr.cc/virtual/2026/poster/10007192)
+- Authors: Haewon Park, Sangwoo Kim, Yohan Jo
+
+SUIT computes key and value vectors **only within the subspace of edit-critical features**, minimizing unintended perturbations to preserved knowledge while maintaining editing performance. On LLaMA-3, GPT-J, and Qwen2.5, SUIT improves knowledge preservation over prior editors at matched edit success.
+
+## Requirements
+
+A single GPU with at least 40 GB of VRAM is recommended.
+
+```
+torch==2.6.0
+einops==0.8.1
+higher==0.2.1
+hydra-core==1.3.2
+transformers==4.51.3
+datasets==2.21.0
+matplotlib==3.10.3
+spacy==3.4.1
+scipy==1.15.2
+scikit-learn==1.6.1
+nltk==3.9.1
+```
+
+## Quick Start
+
+### 1. Edit LLaMA-3-8B on counterfact using SUIT
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python3 -m experiments.evaluate \
+  --alg_name=SUIT \
+  --model_name=meta-llama/Meta-Llama-3-8B-Instruct \
+  --hparams_fname=Llama3-8B.json \
+  --ds_name=mcf \
+  --mcf_ds_path=data/mcf_known/llama3/random_1000.json \
+  --dataset_size_limit=1000 \
+  --num_edits=100 \
+  --seed=42 \
+  --run_name=llama3_suit \
+  --U_PARALEL \
+  --skip_generation_tests
+```
+
+### 2. Precomputed artifacts
+
+SUIT requires three tensors that are **resolved automatically** on the first run for a given model (and, for `P`, the `nullspace_threshold`); re-runs load them from disk.
+
+| Tensor | Role | Default location |
+|---|---|---|
+| `P` | null-space projector (inherited from AlphaEdit) | `_precomputation/P_null_space_threshold/P_null_{threshold}.pt` |
+| `U` | left singular vectors of subject k-vectors | `_precomputation/suit_U_S/U_<model>/U_all_layers_PARALEL.pt` |
+| `S` | corresponding singular values | `_precomputation/suit_U_S/U_<model>/S_all_layers_PARALEL.pt` |
+| `Q = I − U Uᵀ` | energy-weighted projection applied to layer keys | computed at runtime from `U`, `S` |
+
+**Resolution order**:
+1. For `P`: use `--P_loc` if provided; otherwise load from the default path if it exists; otherwise compute from scratch and save to the default path.
+2. For `U`/`S`: load from the default path if it exists; otherwise compute from scratch and save there.
+
+To **only** precompute U/S (no editing), use:
+```bash
+python3 -m experiments.evaluate --alg_name=SUIT ... --U_PARALEL --save_U_S_only
+```
+
+### 3. SUIT hyperparameters
+
+Model-specific configs live under [`hparams/SUIT/`](hparams/SUIT/). SUIT-specific fields (beyond AlphaEdit's):
+
+| Field | Meaning |
+|---|---|
+| `U_nullspace_threshold` | Cumulative energy percentage (0–100) used to pick the top-k columns of `U` when building `Q`. E.g. `40` keeps columns covering 40% of the edit-critical energy. |
+| `ortho_factor` | Weight on the orthogonality penalty between the two basis vectors `w_0`, `w_1` used in SUIT's rank-2 value parameterization. |
+
+All standard AlphaEdit fields (`layers`, `nullspace_threshold`, `L2`, `v_lr`, `clamp_norm_factor`, `kl_factor`, …) apply as-is.
+
+## Results layout
+
+Each run creates a directory under `results/<alg_name>/<run_name>/`:
+```
+results/
+└── SUIT/
+    └── llama3_suit/
+        ├── params.json        # resolved hyperparameters
+        ├── run_log.txt        # full stdout/stderr
+        ├── 100_edits-case_<case_id>.json   # per-case eval results
+        ├── ...
+        └── _scores_summary.json            # aggregated metrics
+```
+
+To summarize multiple runs:
+```bash
+python3 -m experiments.summarize --dir_name=SUIT --runs=run1,run2
+```
+
+## Analysis
+
+[`analysis/analysis_inpaper.ipynb`](analysis/analysis_inpaper.ipynb) reproduces the analysis tables/figures of the paper (main results, ablations, and Figures 1/5 come from `experiments.evaluate`).
+
+**Mapping** (notebook section headers match the paper labels, e.g. `## Table 2.`):
+
+| Paper | What it computes |
+|---|---|
+| Table 2 | Variance of $k_s$ / $k_{\neg s}$ over 5,000 subjects. |
+| Table 3 | Share of each method's update hitting entity-agnostic components (layer 4). |
+| Table 4 | Steering with $\delta_{\parallel W}$ / $\delta_{\perp W}$. |
+| Figure 2 | Token-level L2-norm perturbations in the residual stream. |
+| Figure 3 | MLP-output norm difference at the subject's last token. |
+| Figure 4 | Logit effect of $\Delta w_1$, $\Delta w_2$. |
+
+**Prerequisites:** precomputed U/S (see [Quick Start §2](#2-precomputed-artifacts)), `data/multi_counterfact.json`, `data/zsre_mend_eval.json`, and — for Table 3 — MEMIT/AlphaEdit/SUIT deltas from a prior edit run.
+
+**Model:** hard-coded to LLaMA-3-8B-Instruct. For GPT-J-6B / Qwen2.5-7B, switch `hparams_dir` / `model_name` and the U/S path in the first cell.
+
+## Configuration
+
+Global paths (`DATA_DIR`, `STATS_DIR`, `RESULTS_DIR`, `HPARAMS_DIR`, `KV_DIR`) are read from [`globals.yml`](globals.yml). Any of them can be overridden at runtime via an environment variable, e.g.:
+
+```bash
+export SUIT_STATS_DIR=/shared/stats_cache
+export SUIT_RESULTS_DIR=/mnt/fast/results
+```
+
+Relative paths in `globals.yml` are interpreted relative to the repository root.
+
+## Citation
+
+```bibtex
+@inproceedings{
+park2026suit,
+title={{SUIT}: Knowledge Editing with Subspace-Aware Key-Value Mappings},
+author={Haewon Park and Sangwoo Kim and Yohan Jo},
+booktitle={The Fourteenth International Conference on Learning Representations},
+year={2026},
+url={https://openreview.net/forum?id=qz3BkyyHWJ}
+}
+```
+
+## Acknowledgment
+
+Built on top of [MEMIT](https://github.com/kmeng01/memit) and [AlphaEdit](https://github.com/jianghoucheng/AlphaEdit). We thank their authors for releasing the code.

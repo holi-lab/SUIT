@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------
+myenv/
+venv/
+env/
+.venv/
+
+# ---------------------------------------------------------------
+# Large precomputed artifacts (regenerated at runtime or downloaded)
+# ---------------------------------------------------------------
+# Null-space projector P, SUIT U/S tensors, mom2 stats cache, etc.
+_precomputation/
+stats/
+mend_weights/
+
+# MEND baseline weights and bulk training data (downloadable; too large for git)
+baselines/mend/weights/
+baselines/mend/data/
+
+# Any stray top-level tensor dumps
+/*.pt
+/*.npz
+
+# Analysis-only artifacts (notebook is kept; heavy binaries aren't)
+analysis/models/
+analysis/*.pt
+analysis/*.npz
+analysis/*.bak
+
+# ---------------------------------------------------------------
+# Run outputs
+# ---------------------------------------------------------------
+results/
+results_*/
+run_log.txt
+
+# KV caches
+share/
+
+# ---------------------------------------------------------------
+# User-specific exploration / scratch data
+# ---------------------------------------------------------------
+data_byul/
+*_byul/
+
+# ---------------------------------------------------------------
+# IDE / OS
+# ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------
+*.log
+
+# ---------------------------------------------------------------
+# Local configuration overrides
+# ---------------------------------------------------------------
+.env
+.env.local

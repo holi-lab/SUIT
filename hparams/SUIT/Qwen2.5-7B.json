@@ -1,0 +1,33 @@
+{
+  "model_name": "Qwen2.5-7B-Instruct",
+  "layers": [4, 5, 6, 7, 8],
+  "layer_selection": "all",
+  "fact_token": "subject_last",
+
+  "rewrite_module_tmp": "model.layers.{}.mlp.down_proj",
+  "layer_module_tmp": "model.layers.{}",
+  "mlp_module_tmp": "model.layers.{}.mlp",
+  "attn_module_tmp": "model.layers.{}.self_attn",
+  "ln_f_module": "model.norm",
+  "lm_head_module": "lm_head",
+
+  "mom2_adjustment": true,
+  "mom2_dataset": "wikipedia",
+  "mom2_n_samples": 100000,
+  "mom2_dtype": "float32",
+  "mom2_update_weight": 15000,
+
+  "nullspace_threshold": 0.02,
+  "L2": 10,
+
+  "v_num_grad_steps": 60,
+  "v_lr": 0.2,
+  "v_loss_layer": 27,
+  "v_weight_decay": 0,
+  "kl_factor": 0,
+  "clamp_norm_factor": 0,
+  "loss_break": 0,
+
+  "U_nullspace_threshold": 60,
+  "ortho_factor": 0.3
+}
