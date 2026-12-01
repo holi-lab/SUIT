@@ -89,6 +89,38 @@ CUDA_VISIBLE_DEVICES=0 python3 -m experiments.evaluate \
   --skip_generation_tests
 ```
 
+For the other models, change `--model_name`, `--hparams_fname` and `--mcf_ds_path`:
+
+```bash
+# GPT-J-6B
+CUDA_VISIBLE_DEVICES=0 python3 -m experiments.evaluate \
+--alg_name=SUIT \
+--model_name=EleutherAI/gpt-j-6B \
+--hparams_fname=GPT-J-6B.json \
+--ds_name=mcf \
+--mcf_ds_path=data/mcf_known/gpt-j/random_1000.json \
+--dataset_size_limit=1000 \
+--num_edits=100 \
+--seed=42 \
+--run_name=gptj_suit \
+--U_PARALEL \
+--skip_generation_tests
+
+# Qwen2.5-7B-Instruct
+CUDA_VISIBLE_DEVICES=0 python3 -m experiments.evaluate \
+--alg_name=SUIT \
+--model_name=Qwen/Qwen2.5-7B-Instruct \
+--hparams_fname=Qwen2.5-7B.json \
+--ds_name=mcf \
+--mcf_ds_path=data/mcf_known/qwen2.5/random_1000.json \
+--dataset_size_limit=1000 \
+--num_edits=100 \
+--seed=42 \
+--run_name=qwen_suit \
+--U_PARALEL \
+--skip_generation_tests
+```
+
 ### 2. Precomputed artifacts
 
 SUIT requires three tensors that are **resolved automatically** on the first run for a given model (and, for `P`, the `nullspace_threshold`); re-runs load them from disk.
