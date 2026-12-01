@@ -47,6 +47,16 @@ pip install -r requirements.txt
 
 `meta-llama/Meta-Llama-3-8B-Instruct` is a gated model on Hugging Face. Request access on its model page and log in with `huggingface-cli login` before the first run.
 
+## Supported Models
+
+| Model | `--model_name` | `--hparams_fname` |
+|---|---|---|
+| GPT-J-6B | `EleutherAI/gpt-j-6B` | `GPT-J-6B.json` |
+| LLaMA-3-8B-Instruct | `meta-llama/Meta-Llama-3-8B-Instruct` | `Llama3-8B.json` |
+| Qwen2.5-7B-Instruct | `Qwen/Qwen2.5-7B-Instruct` | `Qwen2.5-7B.json` |
+
+Per-model settings are summarized in [`hparams/SUIT/README.md`](hparams/SUIT/README.md).
+
 ## Datasets
 
 Evaluation data is included under [`data/`](data/). Select a dataset with `--ds_name`:
