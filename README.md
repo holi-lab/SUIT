@@ -137,6 +137,20 @@ To summarize multiple runs:
 python3 -m experiments.summarize --dir_name=SUIT --runs=run1,run2
 ```
 
+## Evaluation Metrics
+
+`experiments.summarize` reports the following metrics for each run:
+
+| Metric | Summary keys | Meaning |
+|---|---|---|
+| Efficacy | `*_rewrite_success`, `*_rewrite_acc` | The new fact is predicted for the edit prompt. |
+| Generalization | `*_paraphrase_success`, `*_paraphrase_acc` | The edit also holds for paraphrased prompts. |
+| Specificity | `*_neighborhood_success`, `*_neighborhood_acc` | Facts about neighboring, unrelated subjects stay unchanged. |
+| Fluency | `ngram_entropy` | n-gram entropy of generated text. |
+| Consistency | `reference_score` | Similarity between generated text and reference text about the new object. |
+
+Fluency and Consistency require generation tests, so they are not computed with `--skip_generation_tests`.
+
 ## Analysis
 
 [`analysis/analysis_inpaper.ipynb`](analysis/analysis_inpaper.ipynb) reproduces the analysis tables/figures of the paper (main results, ablations, and Figures 1/5 come from `experiments.evaluate`).
