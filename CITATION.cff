@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite our paper."
+title: "SUIT: Knowledge Editing with Subspace-Aware Key-Value Mappings"
+authors:
+  - family-names: Park
+    given-names: Haewon
+  - family-names: Kim
+    given-names: Sangwoo
+  - family-names: Jo
+    given-names: Yohan
+license: MIT
+repository-code: "https://github.com/holi-lab/SUIT"
+preferred-citation:
+  type: conference-paper
+  title: "SUIT: Knowledge Editing with Subspace-Aware Key-Value Mappings"
+  authors:
+    - family-names: Park
+      given-names: Haewon
+    - family-names: Kim
+      given-names: Sangwoo
+    - family-names: Jo
+      given-names: Yohan
+  collection-title: "The Fourteenth International Conference on Learning Representations"
+  year: 2026
+  url: "https://openreview.net/forum?id=qz3BkyyHWJ"
