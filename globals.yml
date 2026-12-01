@@ -14,10 +14,12 @@
   # to point at an existing external cache (e.g. a shared EasyEdit stats folder).
   STATS_DIR: "stats"
 
-  KV_DIR: "share/projects/rewriting-knowledge/kvs"
+  # Cached key/value vectors (inherited from MEMIT).
+KV_DIR: "share/projects/rewriting-knowledge/kvs"
 
   # Hyperparameters
   HPARAMS_DIR: "hparams"
 
   # Remote URLs
+# Base URL for downloading precomputed statistics and data (inherited from MEMIT).
   REMOTE_ROOT_URL: "https://memit.baulab.info"
