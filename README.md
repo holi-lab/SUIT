@@ -181,6 +181,23 @@ export SUIT_RESULTS_DIR=/mnt/fast/results
 
 Relative paths in `globals.yml` are interpreted relative to the repository root.
 
+## Repository Structure
+
+```
+SUIT/          # SUIT implementation (editing loop, key/value computation, hyperparameter class)
+baselines/     # baseline editors (e.g., MEND)
+experiments/   # evaluation, summarization and sweep entry points
+dsets/         # dataset loaders (CounterFact, zsRE, MQuAKE, ...)
+data/          # evaluation data
+hparams/       # hyperparameter configs per algorithm and model
+glue_eval/     # downstream (GLUE/MMLU) evaluation
+analysis/      # notebook reproducing the paper analyses
+util/          # shared utilities
+scripts/       # helper scripts (e.g., zsRE cache builder)
+image/, resource/  # figures
+globals.yml    # global path configuration
+```
+
 ## Citation
 
 ```bibtex
