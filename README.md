@@ -47,6 +47,19 @@ pip install -r requirements.txt
 
 `meta-llama/Meta-Llama-3-8B-Instruct` is a gated model on Hugging Face. Request access on its model page and log in with `huggingface-cli login` before the first run.
 
+## Datasets
+
+Evaluation data is included under [`data/`](data/). Select a dataset with `--ds_name`:
+
+| `--ds_name` | Dataset |
+|---|---|
+| `mcf` | MultiCounterFact |
+| `cf` | CounterFact |
+| `zsre` | zsRE |
+| `mquake` | MQuAKE |
+
+For `mcf`, `--mcf_ds_path` loads a specific JSON file instead of the default loader. Per-model subsets are in `data/mcf_known/<model>/`. See [`data/README.md`](data/README.md) for a description of each file.
+
 ## Quick Start
 
 ### 1. Edit LLaMA-3-8B on counterfact using SUIT
