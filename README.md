@@ -229,3 +229,5 @@ url={https://openreview.net/forum?id=qz3BkyyHWJ}
 ## Acknowledgment
 
 Built on top of [MEMIT](https://github.com/kmeng01/memit) and [AlphaEdit](https://github.com/jianghoucheng/AlphaEdit). We thank their authors for releasing the code.
+
+This work was supported by the National Research Foundation of Korea (NRF) under the grant RS-2024-00333484 and by the Institute of Information & Communications Technology Planning & Evaluation (IITP) under the grant RS-2024-00338140 (Development of Learning and Utilization Technology to Reflect Sustainability of Generative Language Models and Up-to-dateness over Time), all funded by the Korean government (MSIT). This work was also supported by the National Supercomputing Center with supercomputing resources including technical support (KSC-2025-CRE0332, KSC-2025-CRE-0514).
