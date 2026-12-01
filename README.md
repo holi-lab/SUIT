@@ -97,6 +97,27 @@ Model-specific configs live under [`hparams/SUIT/`](hparams/SUIT/). SUIT-specifi
 
 All standard AlphaEdit fields (`layers`, `nullspace_threshold`, `L2`, `v_lr`, `clamp_norm_factor`, `kl_factor`, …) apply as-is.
 
+### 4. Command-line arguments
+
+Main options of `experiments.evaluate` used above:
+
+| Argument | Description |
+|---|---|
+| `--alg_name` | Editing algorithm (`SUIT`, `AlphaEdit`, `MEMIT`, `ROME`, `PMET`, `FT`, `MEND`, `NSE`, ...). |
+| `--model_name` | Model to edit (Hugging Face model ID or local path). |
+| `--hparams_fname` | Hyperparameter file in `hparams/<alg_name>/`. |
+| `--ds_name` | Dataset: `mcf` (MultiCounterFact), `cf` (CounterFact), `zsre` (zsRE), `mquake` (MQuAKE). |
+| `--mcf_ds_path` | For `mcf`, a JSON file to load instead of the default loader. |
+| `--dataset_size_limit` | Use only the first *n* records. |
+| `--num_edits` | Number of edits applied simultaneously. |
+| `--seed` | Random seed. |
+| `--run_name` | Output folder name under `results/<alg_name>/`. |
+| `--U_PARALEL` | Use the `*_PARALEL.pt` U/S files. |
+| `--skip_generation_tests` | Run only the fast probability-based tests (skip generation tests). |
+| `--conserve_memory` | Reduce memory usage at the cost of a minor slowdown. |
+
+Run `python3 -m experiments.evaluate --help` for the full list.
+
 ## Results layout
 
 Each run creates a directory under `results/<alg_name>/<run_name>/`:
