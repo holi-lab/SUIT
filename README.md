@@ -206,6 +206,13 @@ globals.yml    # global path configuration
 - **No access to LLaMA-3**: request access on the Hugging Face model page and run `huggingface-cli login`.
 - For other problems, please open an [issue](https://github.com/holi-lab/SUIT/issues).
 
+## Related Repositories
+
+- [MEMIT](https://github.com/kmeng01/memit): mass-editing memory in a transformer.
+- [AlphaEdit](https://github.com/jianghoucheng/AlphaEdit): null-space constrained knowledge editing.
+- [EasyEdit](https://github.com/zjunlp/EasyEdit): an easy-to-use knowledge editing framework.
+- [CoRE](https://github.com/holi-lab/CoRE): Context-Robust Knowledge Editing for Language Models (ACL 2025 Findings), from our lab.
+
 ## Citation
 
 ```bibtex
