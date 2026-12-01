@@ -19,6 +19,23 @@ SUIT computes key and value vectors **only within the subspace of edit-critical 
 - **2026.04**: Code released.
 - SUIT has been accepted at **ICLR 2026**.
 
+## Table of Contents
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Supported Models](#supported-models)
+- [Datasets](#datasets)
+- [Quick Start](#quick-start)
+- [Results layout](#results-layout)
+- [Evaluation Metrics](#evaluation-metrics)
+- [Analysis](#analysis)
+- [Configuration](#configuration)
+- [Repository Structure](#repository-structure)
+- [Troubleshooting](#troubleshooting)
+- [Related Repositories](#related-repositories)
+- [Citation](#citation)
+- [Acknowledgment](#acknowledgment)
+
 ## Requirements
 
 A single GPU with at least 40 GB of VRAM is recommended.
