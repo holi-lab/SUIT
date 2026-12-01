@@ -37,6 +37,16 @@ scikit-learn==1.6.1
 nltk==3.9.1
 ```
 
+## Installation
+
+```bash
+git clone https://github.com/holi-lab/SUIT.git
+cd SUIT
+pip install -r requirements.txt
+```
+
+`meta-llama/Meta-Llama-3-8B-Instruct` is a gated model on Hugging Face. Request access on its model page and log in with `huggingface-cli login` before the first run.
+
 ## Quick Start
 
 ### 1. Edit LLaMA-3-8B on counterfact using SUIT
