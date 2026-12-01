@@ -14,6 +14,11 @@ Official implementation of **SUIT** (**SU**bspace knowledge ed**IT**), accepted 
 
 SUIT computes key and value vectors **only within the subspace of edit-critical features**, minimizing unintended perturbations to preserved knowledge while maintaining editing performance. On LLaMA-3, GPT-J, and Qwen2.5, SUIT improves knowledge preservation over prior editors at matched edit success.
 
+## News
+
+- **2026.04**: Code released.
+- SUIT has been accepted at **ICLR 2026**.
+
 ## Requirements
 
 A single GPU with at least 40 GB of VRAM is recommended.
