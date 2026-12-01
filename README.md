@@ -198,6 +198,14 @@ image/, resource/  # figures
 globals.yml    # global path configuration
 ```
 
+## Troubleshooting
+
+- **CUDA out of memory**: a single GPU with at least 40 GB of VRAM is recommended. `--conserve_memory` reduces memory usage at the cost of a minor slowdown.
+- **Slow first run**: `P`, `U` and `S` are computed and cached on the first run for each model (see [Precomputed artifacts](#2-precomputed-artifacts)). Later runs load them from disk.
+- **Large statistics cache**: the covariance cache in `STATS_DIR` is large. Set `SUIT_STATS_DIR` to reuse an existing shared cache.
+- **No access to LLaMA-3**: request access on the Hugging Face model page and run `huggingface-cli login`.
+- For other problems, please open an [issue](https://github.com/holi-lab/SUIT/issues).
+
 ## Citation
 
 ```bibtex
