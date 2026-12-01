@@ -2,6 +2,10 @@
 
 # SUIT: Knowledge Editing with Subspace-Aware Key-Value Mappings
 
+[![ICLR 2026](https://img.shields.io/badge/ICLR-2026-blue)](https://openreview.net/forum?id=qz3BkyyHWJ)
+[![arXiv](https://img.shields.io/badge/arXiv-2509.24502-b31b1b)](https://arxiv.org/abs/2509.24502)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
 Official implementation of **SUIT** (**SU**bspace knowledge ed**IT**), accepted at **ICLR 2026**.
 
 - Paper: [arXiv:2509.24502](https://arxiv.org/abs/2509.24502)
