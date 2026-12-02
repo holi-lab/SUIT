@@ -9,7 +9,7 @@
 Official implementation of **SUIT** (**SU**bspace knowledge ed**IT**), accepted at **ICLR 2026**.
 
 - Paper: [arXiv:2509.24502](https://arxiv.org/abs/2509.24502)
-- ICLR 2026 page: [virtual.iclr.cc/poster/10007192](https://iclr.cc/virtual/2026/poster/10007192)
+- ICLR 2026 page: [iclr.cc/virtual/2026/poster/10007192](https://iclr.cc/virtual/2026/poster/10007192)
 - Authors: Haewon Park, Sangwoo Kim, Yohan Jo
 
 SUIT computes key and value vectors **only within the subspace of edit-critical features**, minimizing unintended perturbations to preserved knowledge while maintaining editing performance. On LLaMA-3, GPT-J, and Qwen2.5, SUIT improves knowledge preservation over prior editors at matched edit success.
