@@ -288,13 +288,12 @@ globals.yml    # global path configuration
 ## Citation
 
 ```bibtex
-@inproceedings{
-park2026suit,
-title={{SUIT}: Knowledge Editing with Subspace-Aware Key-Value Mappings},
-author={Haewon Park and Sangwoo Kim and Yohan Jo},
-booktitle={The Fourteenth International Conference on Learning Representations},
-year={2026},
-url={https://openreview.net/forum?id=qz3BkyyHWJ}
+@inproceedings{park2026suit,
+  title     = {{SUIT}: Knowledge Editing with Subspace-Aware Key-Value Mappings},
+  author    = {Haewon Park and Sangwoo Kim and Yohan Jo},
+  booktitle = {The Fourteenth International Conference on Learning Representations},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=qz3BkyyHWJ}
 }
 ```
 
