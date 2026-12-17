@@ -15,11 +15,11 @@
   STATS_DIR: "stats"
 
   # Cached key/value vectors (inherited from MEMIT).
-KV_DIR: "share/projects/rewriting-knowledge/kvs"
+  KV_DIR: "share/projects/rewriting-knowledge/kvs"
 
   # Hyperparameters
   HPARAMS_DIR: "hparams"
 
   # Remote URLs
-# Base URL for downloading precomputed statistics and data (inherited from MEMIT).
+  # Base URL for downloading precomputed statistics and data (inherited from MEMIT).
   REMOTE_ROOT_URL: "https://memit.baulab.info"
